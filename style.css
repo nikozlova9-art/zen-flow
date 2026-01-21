@@ -1,0 +1,254 @@
+:root {
+    /* Базовый фон стал чище */
+    --color-bg: #F7F9FC; 
+    
+    /* Цвета пятен стали ярче и насыщеннее */
+    --color-blob-1: #C4C4FF; /* Яркая Лаванда */
+    --color-blob-2: #9FFFD8; /* Светящаяся Мята */
+    --color-blob-3: #FFCBA4; /* Теплый Персик */
+    
+    --color-text-main: #333333;
+    --color-text-muted: #666666;
+    --font-main: 'Jost', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text-main);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Анимированный фон --- */
+.gradient-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Немного уменьшил размытие, чтобы цвета были чище */
+    filter: blur(70px); 
+}
+
+.gradient-blob {
+    position: absolute;
+    border-radius: 50%;
+    /* Увеличил непрозрачность пятен */
+    opacity: 0.9;
+    mix-blend-mode: multiply; /* Смешивание цветов для сочности */
+    animation: float 25s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    background: var(--color-blob-1);
+    width: 60vw;
+    height: 60vw;
+    top: -15%;
+    left: -15%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    background: var(--color-blob-2);
+    width: 55vw;
+    height: 55vw;
+    bottom: -20%;
+    right: -20%;
+    animation-delay: -7s;
+}
+
+.blob-3 {
+    background: var(--color-blob-3);
+    width: 45vw;
+    height: 45vw;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-delay: -15s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(40px, -60px) scale(1.1) rotate(20deg); }
+    100% { transform: translate(-30px, 40px) scale(0.9) rotate(-10deg); }
+}
+
+/* --- Карточка (Яркий Glassmorphism) --- */
+.glass-card {
+    /* Более непрозрачный белый для яркости (0.45 вместо 0.25) */
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(25px) saturate(110%); /* saturate усиливает цвета под стеклом */
+    -webkit-backdrop-filter: blur(25px) saturate(110%);
+    
+    /* Более яркая и четкая обводка */
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    padding: 3.5rem 2.5rem;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    
+    /* Мягкая, светлая тень */
+    box-shadow: 
+        0 10px 30px 0 rgba(31, 38, 135, 0.07),
+        inset 0 0 20px rgba(255, 255, 255, 0.5); /* Внутреннее свечение */
+    transition: all 0.3s ease;
+}
+
+/* --- Элементы интерфейса --- */
+.timer-display {
+    font-size: 5.5rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+    color: var(--color-text-main);
+    /* Эффект свечения текста */
+    text-shadow: 0 2px 10px rgba(255,255,255, 0.6);
+}
+
+.task-input-wrapper input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    padding: 12px;
+    font-family: var(--font-main);
+    font-size: 1.3rem;
+    text-align: center;
+    outline: none;
+    margin-bottom: 2.5rem;
+    color: var(--color-text-main);
+    transition: all 0.3s;
+}
+
+.task-input-wrapper input:focus {
+    border-bottom-color: rgba(0,0,0,0.3);
+}
+
+/* Яркая стеклянная кнопка */
+.btn-glass {
+    /* Градиент для объема */
+    background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
+    border: 2px solid rgba(255, 255, 255, 1);
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-family: var(--font-main);
+    font-size: 1.15rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #444;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.btn-glass:hover {
+    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.btn-glass:active {
+     transform: translateY(-1px) scale(0.98);
+}
+
+.volume-control {
+    margin-top: 2.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-weight: 400;
+}
+
+/* Стилизация ползунка */
+input[type=range] {
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.1);
+    outline: none;
+    -webkit-appearance: none;
+}
+/* Светлый яркий бегунок */
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+/* --- Выбор времени --- */
+.time-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.time-btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: var(--font-main);
+    cursor: pointer;
+    color: var(--color-text-main);
+    transition: all 0.2s;
+}
+
+.time-btn:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.time-btn.active {
+    background: #fff;
+    border-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    font-weight: 500;
+}
+
+/* --- Выбор звука (Select) --- */
+.sound-selector-wrapper {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.glass-select {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: #444;
+    outline: none;
+    cursor: pointer;
+    text-align: center;
+    appearance: none; /* Убираем стандартную стрелку браузера */
+    /* Добавляем свою стрелочку (опционально, но красиво) */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right .7em top 50%;
+    background-size: .65em auto;
+}
+
+.glass-select:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}

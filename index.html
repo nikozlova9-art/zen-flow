@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Flow - Focus Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="gradient-bg">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-card">
+            
+            <div class="timer-display">25:00</div>
+
+            <div class="time-selector">
+                <button class="time-btn" data-time="10">10</button>
+                <button class="time-btn" data-time="20">20</button>
+                <button class="time-btn active" data-time="25">25</button>
+                <button class="time-btn" data-time="45">45</button>
+            </div>
+            
+            <div class="task-input-wrapper">
+                <input type="text" id="taskInput" placeholder="Напишите задачу" autocomplete="off">
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn-glass">Start Focus</button>
+            </div>
+
+            <div class="sound-selector-wrapper">
+                <select id="soundSelect" class="glass-select">
+                    <option value="rain">Дождь (Rain)</option>
+                    <option value="wind">Ветер (Wind)</option>
+                    <option value="sea">Море (Sea)</option>
+                    <option value="drone">Дзен (Om Drone)</option>
+                </select>
+            </div>
+
+            <div class="volume-control">
+                <label for="volume">Громкость</label>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
